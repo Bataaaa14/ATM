@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EGP Wallet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef5ff;
+    display:flex;
+    justify-content:center;
+    padding:40px;
+    min-height:100vh;
+}
+
+.atm-container{
+    width:100%;
+    max-width:700px;
+    animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+
+from{
+    opacity:0;
+    transform:translateY(20px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+/* HEADER */
+
+.wallet-header{
+
+    background:linear-gradient(135deg,#0078ff,#0056d6);
+
+    color:white;
+
+    border-radius:25px 25px 0 0;
+
+    padding:30px;
+
+}
+
+.wallet-header h2{
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+.subtitle{
+
+    margin-top:5px;
+
+    opacity:.85;
+
+    font-size:14px;
+
+}
+
+/* BALANCE CARD */
+
+.balance-card{
+
+    background:#ffffff;
+
+    margin-top:0px;
+
+    margin-left:0px;
+
+    margin-right:0px;
+
+
+    padding:30px;
+
+    text-align:center;
+
+
+}
+
+.balance-cards{
+
+    background:linear-gradient(135deg,#0078ff,#0056d6);
+
+    margin-top:0px;
+
+    margin-left:20px;
+
+    margin-right:20px;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    text-align:center;
+
+
+}
+
+.balance-label{
+
+    color:#d6d6d6;
+
+    font-size:14px;
+
+}
+
+#balance{
+
+    margin-top:8px;
+
+    color:#ffff;
+
+    font-size:38px;
+
+    font-weight:700;
+
+}
+
+/* MAIN CARD */
+
+.content{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:0 0 25px 25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+/* INPUT */
+
+.amount-title{
+
+    font-weight:600;
+
+    color:#444;
+
+    margin-bottom:10px;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:16px;
+
+    font-size:18px;
+
+    border:2px solid #dbeafe;
+
+    border-radius:15px;
+
+    transition:.3s;
+
+    margin-bottom:25px;
+
+}
+
+input:focus{
+
+    outline:none;
+
+    border-color:#0078ff;
+
+    box-shadow:0 0 12px rgba(0,120,255,.15);
+
+}
+
+/* QUICK ACTIONS */
+
+.quick-title{
+
+    text-align:center;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+    color:#444;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    margin-bottom:30px;
+
+}
+
+.action{
+
+    text-align:center;
+
+}
+
+.action button{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:28px;
+
+    color:white;
+
+    transition:.25s;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+
+}
+
+.action button:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.deposit{
+
+    background:#16a34a;
+
+}
+
+.withdraw{
+
+    background:#ef4444;
+
+}
+
+.balance-btn{
+
+    background:#0078ff;
+
+}
+
+.action p{
+
+    margin-top:10px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+/* STATUS */
+
+#message{
+
+    background:#edf5ff;
+
+    border-left:5px solid #0078ff;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:30px;
+
+    color:#004aad;
+
+    font-weight:500;
+
+}
+
+/* TABLE */
+
+.history-card{
+
+    background:#fafafa;
+
+    border-radius:18px;
+
+    padding:20px;
+
+}
+
+.history-card h3{
+
+    margin-bottom:15px;
+
+    color:#333;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:#0078ff;
+
+    color:white;
+
+    padding:14px;
+
+}
+
+table td{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:nth-child(even){
+
+    background:#f7fbff;
+
+}
+
+tbody tr:hover{
+
+    background:#e8f3ff;
+
+}
+
+@media(max-width:600px){
+
+.buttons{
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="atm-container">
+
+<div class="wallet-header">
+
+<h2> DCash Wallet</h2>
+
+<p class="subtitle">
+
+ATM & Digital Wallet Simulator
+
+</p>
+
+</div>
+
+<div class="balance-card">
+<div class="balance-cards">
+<div class="balance-label">
+
+Available Balance
+
+</div>
+
+<div id="balance">
+
+₱0.00
+
+</div>
+</div>
+</div>
+
+<div class="content">
+
+<div class="amount-title">
+
+Enter Amount
+
+</div>
+
+<input
+type="number"
+id="amount"
+placeholder="₱ Enter Amount">
+
+<div class="quick-title">
+
+Quick Actions
+
+</div>
+
+<div class="buttons">
+
+<div class="action">
+
+<button
+class="deposit"
+onclick="deposit()">
+
+💰
+
+</button>
+
+<p>Deposit</p>
+
+</div>
+
+<div class="action">
+
+<button
+class="withdraw"
+onclick="withdraw()">
+
+💸
+
+</button>
+
+<p>Withdraw</p>
+
+</div>
+
+<div class="action">
+
+<button
+class="balance-btn"
+onclick="checkBalance()">
+
+📊
+
+</button>
+
+<p>Balance</p>
+
+</div>
+
+</div>
+
+<div id="message">
+
+👋 Welcome back! Choose a transaction to begin.
+
+</div>
+
+<div class="history-card">
+
+<h3>
+
+Recent Transactions
+
+</h3>
+
+<table id="logTable">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Date & Time</th>
+
+<th>Type</th>
+
+<th>Amount</th>
+
+<th>Balance</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+    let balance = 0;
+
+let transactionLog = [];
+
+/* ===========================
+   CHECK BALANCE
+=========================== */
+
+function checkBalance(){
+
+    showMessage(`💳 Your available balance is ₱${balance.toFixed(2)}`);
+
+    addTransaction("Balance Inquiry",0);
+
+}
+
+/* ===========================
+   DEPOSIT
+=========================== */
+
+function deposit(){
+
+    let amount = getAmount();
+
+    if(isNaN(amount) || amount <= 0){
+
+        showMessage("❌ Please enter a valid deposit amount.");
+
+        return;
+
+    }
+
+    balance += amount;
+
+    updateBalance();
+
+    showMessage(`✅ ₱${amount.toFixed(2)} has been added to your wallet.`);
+
+    addTransaction("Deposit",amount);
+
+    clearInput();
+
+}
+
+/* ===========================
+   WITHDRAW
+=========================== */
+
+function withdraw(){
+
+    let amount = getAmount();
+
+    if(isNaN(amount) || amount <= 0){
+
+        showMessage("❌ Please enter a valid withdrawal amount.");
+
+        return;
+
+    }
+
+    if(amount > balance){
+
+        showMessage("⚠️ Insufficient wallet balance.");
+
+        return;
+
+    }
+
+    balance -= amount;
+
+    updateBalance();
+
+    showMessage(`💸 ₱${amount.toFixed(2)} has been withdrawn.`);
+
+    addTransaction("Withdraw",amount);
+
+    clearInput();
+
+}
+
+/* ===========================
+   GET INPUT
+=========================== */
+
+function getAmount(){
+
+    return parseFloat(
+
+        document.getElementById("amount").value
+
+    );
+
+}
+
+/* ===========================
+   UPDATE BALANCE
+=========================== */
+
+function updateBalance(){
+
+    document.getElementById("balance").innerHTML =
+
+    `₱${balance.toLocaleString(undefined,{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    })}`;
+
+}
+
+/* ===========================
+   SHOW STATUS MESSAGE
+=========================== */
+
+function showMessage(message){
+
+    document.getElementById("message").innerHTML = message;
+
+}
+
+/* ===========================
+   CLEAR INPUT
+=========================== */
+
+function clearInput(){
+
+    document.getElementById("amount").value = "";
+
+}
+
+/* ===========================
+   ADD TRANSACTION
+=========================== */
+
+function addTransaction(type,amount){
+
+    transactionLog.unshift({
+
+        datetime:new Date().toLocaleString(),
+
+        transaction:type,
+
+        amount:amount,
+
+        balance:balance
+
+    });
+
+    updateLogTable();
+
+}
+
+/* ===========================
+   UPDATE TABLE
+=========================== */
+
+function updateLogTable(){
+
+    let tbody = document.querySelector("#logTable tbody");
+
+    tbody.innerHTML = "";
+
+    transactionLog.forEach(function(item,index){
+
+        let color="#333";
+
+        if(item.transaction==="Deposit"){
+
+            color="#16a34a";
+
+        }
+
+        if(item.transaction==="Withdraw"){
+
+            color="#ef4444";
+
+        }
+
+        if(item.transaction==="Balance Inquiry"){
+
+            color="#0078ff";
+
+        }
+
+        tbody.innerHTML += `
+
+                <tr>
+
+            <td>${index + 1}</td>
+
+            <td>${item.datetime}</td>
+
+            <td style="font-weight:600; color:${color};">
+
+                ${item.transaction}
+
+            </td>
+
+            <td>
+
+                ₱${item.amount.toLocaleString(undefined,{
+                    minimumFractionDigits:2,
+                    maximumFractionDigits:2
+                })}
+
+            </td>
+
+            <td>
+
+                <strong>
+
+                ₱${item.balance.toLocaleString(undefined,{
+                    minimumFractionDigits:2,
+                    maximumFractionDigits:2
+                })}
+
+                </strong>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+/* ===========================
+   INITIALIZE WALLET
+=========================== */
+
+updateBalance();
+
+showMessage("👋 Welcome back! Your wallet is ready.");
+
+</script>
+
+</body>
+
+</html>
